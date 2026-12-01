@@ -24,7 +24,7 @@ bets = ui.load_bets()
 # ── Sidebar filters ───────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("### Filters")
-    inc_btd = st.toggle("Include the 4 test systems", value=False)
+    inc_btd = st.toggle("Include the 5 test systems", value=False)
     sys_opts = ui.SYSTEM_ORDER if inc_btd else ui.LIVE_SYSTEMS
     sel_sys = st.multiselect("Systems", sys_opts, default=sys_opts)
     seasons = sorted(bets["season"].unique())
