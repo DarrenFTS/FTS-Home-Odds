@@ -1,7 +1,7 @@
 # FTS Home Odds Portfolio Dashboard
 
 Same design and tabs as the FTS xG dashboard, on an emerald-green background so the two are easy to tell apart.
-3 LIVE systems (Lay U1.5, Lay O3.5, Back FHG O1.5) + 4 TEST systems (Lay FHG U0.5, Home Lay, Away Lay, Draw Lay).
+2 LIVE systems (Lay U1.5, Lay O3.5) + 5 TEST systems (Back FHG O1.5, Lay FHG U0.5, Home Lay, Away Lay, Draw Lay).
 
 Tabs: Home · Daily Selector · Portfolio · Results Dashboard · System Performance (incl. Monte Carlo) · Analytics ·
 Odds Edge Analysis · Price Leak Calculator · Update Database.

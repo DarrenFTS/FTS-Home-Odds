@@ -42,8 +42,8 @@ SYSTEM_COLORS = {
     "Draw Lay": "#2DD4BF",
 }
 SYSTEM_ORDER = list(SYSTEM_COLORS.keys())
-LIVE_SYSTEMS = SYSTEM_ORDER[:3]
-TEST_SYSTEMS = SYSTEM_ORDER[3:]
+LIVE_SYSTEMS = ["Lay U1.5", "Lay O3.5"]
+TEST_SYSTEMS = [s for s in SYSTEM_ORDER if s not in LIVE_SYSTEMS]
 STATUS = {s: "LIVE" for s in LIVE_SYSTEMS} | {s: "TEST" for s in TEST_SYSTEMS}
 BET_TYPE = {s: "LAY" for s in SYSTEM_ORDER} | {"Back FHG O1.5": "BACK"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
