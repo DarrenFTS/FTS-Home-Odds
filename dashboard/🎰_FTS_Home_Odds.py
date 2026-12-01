@@ -26,7 +26,7 @@ s26 = live[live["season"] == bets["season"].max()]
 k = st.columns(5)
 k[0].markdown(ui.card("Live P/L", f"{live['pl'].sum():+.2f} pts", f"{len(live):,} bets · {live['pl'].sum() / len(live) * 100:+.2f}% ROI",
                       ui.GREEN), unsafe_allow_html=True)
-k[1].markdown(ui.card("All systems P/L", f"{bets['pl'].sum():+.2f} pts", "incl. 4 test systems (paper)", ui.ACCENT),
+k[1].markdown(ui.card("All systems P/L", f"{bets['pl'].sum():+.2f} pts", "incl. 5 test systems (paper)", ui.ACCENT),
               unsafe_allow_html=True)
 k[2].markdown(ui.card(f"Season {bets['season'].max()}", f"{s26['pl'].sum():+.2f} pts", f"{len(s26)} live bets",
                       ui.GREEN if s26["pl"].sum() >= 0 else ui.RED), unsafe_allow_html=True)
