@@ -16,7 +16,7 @@ n_lg = bets.groupby("system")["league"].nunique()
 last = bets["date"].max()
 
 ui.hero("🎰", "FTS Home Odds Systems Dashboard",
-        f"{ui.pill('3 LIVE', ui.GREEN)} {ui.pill('4 TEST', ui.AMBER)} &nbsp;·&nbsp; "
+        f"{ui.pill('2 LIVE', ui.GREEN)} {ui.pill('5 TEST', ui.AMBER)} &nbsp;·&nbsp; "
         f"{len(bets):,} bets · {bets['pl'].sum() / len(bets) * 100:+.2f}% ROI · results to {last:%d %b %Y}")
 
 # ── Headline KPIs ─────────────────────────────────────────────────────────────
