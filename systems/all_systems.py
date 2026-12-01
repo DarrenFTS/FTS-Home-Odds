@@ -250,7 +250,7 @@ SYSTEM_DEFS = [
     },
     {
         "name": "Back FHG O1.5",
-        "live": True,
+        "live": False,   # moved to TEST Dec 2026
         "bet_type": "BACK",
         "bet_label": "FHO1.5",
         "odds_key": "fho15_back",

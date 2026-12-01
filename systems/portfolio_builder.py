@@ -155,13 +155,16 @@ def build_info(bets: list[dict], df: pd.DataFrame) -> dict:
     }
 
 
+EDGE_KEEP = ("Back FHG O1.5",)   # kept in the edge report after moving to TEST
+
+
 def edge_report(bets: list[dict]) -> dict:
     """Odds vs Implied Odds per league rule for the LIVE systems (feeds the Edge Report tab).
     Implied = 1/win rate · Effective odds (lay) = mean of L/(L-1) · Edge = comparison/implied - 1."""
     d = pd.DataFrame(bets)
     out, avgs = {}, {}
     for sd in SYSTEM_DEFS:
-        if not sd["live"]:
+        if not (sd["live"] or sd["name"] in EDGE_KEEP):
             continue
         s, lay, incl = sd["name"], sd["bet_type"].upper().startswith("LAY"), bool(sd.get("inclusive_upper"))
         rows = []
