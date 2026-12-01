@@ -153,3 +153,36 @@ def build_info(bets: list[dict], df: pd.DataFrame) -> dict:
         "source_rows": int(len(df)),
         "bets": len(bets),
     }
+
+
+def edge_report(bets: list[dict]) -> dict:
+    """Odds vs Implied Odds per league rule for the LIVE systems (feeds the Edge Report tab).
+    Implied = 1/win rate · Effective odds (lay) = mean of L/(L-1) · Edge = comparison/implied - 1."""
+    d = pd.DataFrame(bets)
+    out, avgs = {}, {}
+    for sd in SYSTEM_DEFS:
+        if not sd["live"]:
+            continue
+        s, lay, incl = sd["name"], sd["bet_type"].upper().startswith("LAY"), bool(sd.get("inclusive_upper"))
+        rows = []
+        for comp, lo, hi in sd["rules"]:
+            x = d[(d.system == s) & (d.league == comp)]
+            x = x[(x.home_odds >= lo) & ((x.home_odds <= hi) if incl else (x.home_odds < hi))]
+            if x.empty:
+                continue
+            wr = float(x.won.mean())
+            avg = float(x.odds.mean())
+            eff = float((x.odds / (x.odds - 1)).mean()) if lay else None
+            imp = 1 / wr
+            rows.append({"league": comp, "range": f">={lo:.2f} & {'<=' if incl else '<'}{hi:.2f}", "bets": int(len(x)),
+                         "avg_odds": round(avg, 3), "eff_odds": round(eff, 3) if lay else None,
+                         "win_rate": round(wr, 4), "implied": round(imp, 4),
+                         "edge": round((eff if lay else avg) / imp - 1, 4), "roi": round(float(x.pl.sum() / len(x)), 4)})
+        rows.sort(key=lambda r: -r["edge"])
+        n, tot = len(rows), sum(r["bets"] for r in rows)
+        m = lambda k: sum(r[k] for r in rows) / n
+        roi = sum(r["roi"] * r["bets"] for r in rows) / tot
+        avgs[s] = ([tot, m("avg_odds"), m("eff_odds")] if lay else [tot, m("avg_odds")]) + \
+                  [m("win_rate"), m("implied"), m("edge"), roi]
+        out[s] = rows
+    return {"updated": max(b["date"] for b in bets), "systems": out, "averages": avgs}
