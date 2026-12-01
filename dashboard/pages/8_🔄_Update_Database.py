@@ -1,7 +1,7 @@
 """
 Update Database — monthly refresh in one upload.
 
-Upload the latest FTS Advanced Results Excel → every system (3 live + 4 test)
+Upload the latest FTS Advanced Results Excel → every system (2 live + 5 test)
 is rebuilt from scratch with the rules in systems/all_systems.py (SYSTEM_DEFS) →
 data/portfolio_master_sheet.json is replaced → every page refreshes.
 

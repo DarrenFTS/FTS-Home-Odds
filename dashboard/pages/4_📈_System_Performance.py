@@ -93,11 +93,11 @@ with tab_perf:
     lg = lg.rename(columns={'league':'League'})[['League','Bets','PL','ROI%','SR%','AvgOdds','MaxDD']].sort_values('ROI%', ascending=False)
 
     def rc(v):
-        if v >= 30: return 'background-color:#D6EFE1;color:#155C2E;font-weight:bold'
-        if v >= 15: return 'background-color:#D4EEF2;color:#0B5E6B;font-weight:bold'
-        if v >= 10: return 'background-color:#DCE9F7;color:#1A5C9E'
+        if v >= 30: return 'background-color:#1E7A4A;color:#FFFFFF;font-weight:bold'
+        if v >= 15: return 'background-color:#1E7A4A;color:#FFFFFF;font-weight:bold'
+        if v >= 10: return 'background-color:#1B6A8C;color:#FFFFFF'
         if v >  0:  return ''
-        return 'background-color:#FDE8E8;color:#9B1C1C'
+        return 'background-color:#8F2D2D;color:#FFFFFF'
 
     ct, cb = st.columns([2, 3])
     with ct:
@@ -131,11 +131,11 @@ with tab_perf:
         index='League', columns='Season', values='ROI%', aggfunc='first')
 
     def hc(v):
-        if pd.isna(v): return 'background-color:#F5F5F5;color:#BBB'
-        if v >= 30: return 'background-color:#D6EFE1;color:#155C2E;font-weight:bold'
-        if v >= 10: return 'background-color:#DCE9F7;color:#1A5C9E'
-        if v >  0:  return 'background-color:#FEF3C7;color:#92580B'
-        return 'background-color:#FDE8E8;color:#9B1C1C'
+        if pd.isna(v): return 'background-color:transparent;color:#8DB5A0'
+        if v >= 30: return 'background-color:#1E7A4A;color:#FFFFFF;font-weight:bold'
+        if v >= 10: return 'background-color:#1B6A8C;color:#FFFFFF'
+        if v >  0:  return 'background-color:#8A6414;color:#FFFFFF'
+        return 'background-color:#8F2D2D;color:#FFFFFF'
 
     st.dataframe(pv.style.format('{:+.2f}%', na_rep='—').map(hc),
                  use_container_width=True)
@@ -157,9 +157,9 @@ with tab_sm:
 
     f1, f2, f3 = st.columns([1.3, 2.2, 1])
     with f1:
-        scope = st.radio("Systems", [f"{sc} (sidebar)", "All 3 live systems", "All 7 systems"],
+        scope = st.radio("Systems", [f"{sc} (sidebar)", "All 2 live systems", "All 7 systems"],
                          key="sm_scope", horizontal=False)
-    if scope.startswith("All 3"):
+    if scope.startswith("All 2"):
         scope_sys = ui.LIVE_SYSTEMS
     elif scope.startswith("All 7"):
         scope_sys = ui.SYSTEM_ORDER

@@ -85,7 +85,7 @@ def build_cum_curve(sys_name):
 
 # ── Page header ───────────────────────────────────────────────────────────────
 st.title("📉 Results Dashboard")
-st.markdown(f"Historical performance across 3 live systems + 4 test · {N_SEASONS} seasons · results to {ui.load_bets()['date'].max():%d %b %Y}")
+st.markdown(f"Historical performance across 2 live systems + 5 test · {N_SEASONS} seasons · results to {ui.load_bets()['date'].max():%d %b %Y}")
 st.divider()
 
 # ── Tab navigation ────────────────────────────────────────────────────────────
@@ -97,7 +97,7 @@ tab_overview, *_sys_tabs = st.tabs(["📊 Portfolio Overview"] + [f"{s} {'🟢' 
 with tab_overview:
     # KPI row
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("💰 Total Portfolio P&L", f"+{TOTAL_PL:.2f} pts", "3 live systems + 4 test")
+    c1.metric("💰 Total Portfolio P&L", f"+{TOTAL_PL:.2f} pts", "2 live systems + 5 test")
     c2.metric("🎯 Total Bets",           f"{TOTAL_BETS:,}",      f"Across {N_SEASONS} seasons")
     c3.metric("📉 Worst System DD",       f"{WORST_DD:.2f} pts",  WORST_SYS)
     c4.metric("✅ Systems Profitable",    f"{N_PROFIT} / {len(SYSTEM_DATA)}", f"{N_PROFIT/len(SYSTEM_DATA):.0%} of systems in profit")

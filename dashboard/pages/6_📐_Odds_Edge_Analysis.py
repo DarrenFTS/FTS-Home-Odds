@@ -261,7 +261,7 @@ with tab_rep:
             "- **Implied Odds** = 1 ÷ Win Rate (the break-even price given the real strike rate)\n"
             "- **Effective Odds** (lay systems) = L ÷ (L − 1), averaged over every bet, so a lay price can be compared with Implied Odds\n"
             "- **Edge %** = Comparison Odds ÷ Implied Odds − 1 (Comparison = Effective Odds for lay, Average Odds for back)")
-        _sys_r = st.radio("System", ui.LIVE_SYSTEMS, horizontal=True, key="edge_rep_sys")
+        _sys_r = st.radio("System", [s for s in ui.SYSTEM_ORDER if s in _E["systems"]], horizontal=True, key="edge_rep_sys")
         _rows = pd.DataFrame(_E["systems"][_sys_r])
         _lay = ui.BET_TYPE[_sys_r] == "LAY"
         _avg = _E["averages"][_sys_r]
