@@ -121,7 +121,7 @@ c[4].markdown(ui.card("Weakest", f"{weak['Edge']:+.2f}pp", f"{weak['system']} ·
                       ui.AMBER), unsafe_allow_html=True)
 st.write("")
 
-tab_ov, tab_season, tab_month = st.tabs(["📋 Overview", "📆 Season by season", "🗓️ Month by month"])
+tab_ov, tab_season, tab_month, tab_rep = st.tabs(["📋 Overview", "📆 Season by season", "🗓️ Month by month", "📑 Edge Report (Odds vs Implied Odds)"])
 
 # ── Overview ──────────────────────────────────────────────────────────────────
 with tab_ov:
@@ -241,6 +241,60 @@ with tab_month:
     styled(show, height=420)
     st.download_button("⬇ Download (CSV)", show.to_csv(index=False).encode(),
                        f"odds_edge_monthly_{m_sys}_{lg_pick}.csv".replace(" ", "_"))
+
+# ── Edge report: Odds vs Implied Odds (FTS method, live systems) ─────────────
+with tab_rep:
+    import json as _json
+    _p = _os.path.join(_os.path.dirname(ui.DATA_PATH), "edge_analysis.json")
+    try:
+        _E = _json.load(open(_p))
+    except Exception:
+        _E = None
+    if not _E:
+        st.info("data/edge_analysis.json not found.")
+    else:
+        ui.section("Odds vs Implied Odds — Edge Verification",
+                   f"live systems · by league rule · data through {_E['updated']}")
+        st.markdown(
+            "Confirms the ROI in each league is backed by genuine **pricing value**, not just favourable variance — "
+            "the price actually taken is compared with the *fair* price implied by how often the bet has really won.\n\n"
+            "- **Implied Odds** = 1 ÷ Win Rate (the break-even price given the real strike rate)\n"
+            "- **Effective Odds** (lay systems) = L ÷ (L − 1), averaged over every bet, so a lay price can be compared with Implied Odds\n"
+            "- **Edge %** = Comparison Odds ÷ Implied Odds − 1 (Comparison = Effective Odds for lay, Average Odds for back)")
+        _sys_r = st.radio("System", ui.LIVE_SYSTEMS, horizontal=True, key="edge_rep_sys")
+        _rows = pd.DataFrame(_E["systems"][_sys_r])
+        _lay = ui.BET_TYPE[_sys_r] == "LAY"
+        _avg = _E["averages"][_sys_r]
+        k = st.columns(4)
+        k[0].markdown(ui.card("Leagues", f"{len(_rows)}", _sys_r, ui.SYSTEM_COLORS[_sys_r]), unsafe_allow_html=True)
+        k[1].markdown(ui.card("Total bets", f"{int(_rows['bets'].sum()):,}", "all rules", ui.ACCENT), unsafe_allow_html=True)
+        k[2].markdown(ui.card("Average edge", f"{_rows['edge'].mean()*100:+.1f}%", "simple mean of leagues", ui.GREEN), unsafe_allow_html=True)
+        k[3].markdown(ui.card("Thinnest edge", f"{_rows['edge'].min()*100:+.1f}%",
+                              f"{_rows.loc[_rows['edge'].idxmin(), 'league']}", ui.AMBER), unsafe_allow_html=True)
+        st.write("")
+        _lab = _rows["league"] + "  " + _rows["range"]
+        _col = [ui.ACCENT if e >= 0.08 else ui.AMBER for e in _rows["edge"]]
+        _f = go.Figure(go.Bar(x=_rows["edge"] * 100, y=_lab, orientation="h", marker_color=_col,
+                              text=[f"{e*100:+.1f}%" for e in _rows["edge"]], textposition="outside"))
+        _f.update_layout(height=max(280, 34 * len(_rows) + 80), yaxis=dict(autorange="reversed"),
+                         xaxis_title="Edge % (blue = 8%+, amber = under 8%)", margin=dict(l=10, r=40, t=10, b=10),
+                         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)", font=dict(color=ui.TEXT))
+        st.plotly_chart(_f, use_container_width=True)
+        _t = _rows.rename(columns={"league": "League", "range": "Odds Range", "bets": "Bets", "avg_odds": "Avg Odds",
+                                   "eff_odds": "Effective Odds", "win_rate": "Win %", "implied": "Implied Odds",
+                                   "edge": "Edge %", "roi": "ROI %"})
+        if not _lay:
+            _t = _t.drop(columns=["Effective Odds"])
+        _t["Win %"] *= 100; _t["Edge %"] *= 100; _t["ROI %"] *= 100
+        _fmt = {"Avg Odds": "{:.3f}", "Implied Odds": "{:.4f}", "Win %": "{:.1f}%", "Edge %": "{:+.1f}%", "ROI %": "{:+.1f}%"}
+        if _lay:
+            _fmt["Effective Odds"] = "{:.3f}"
+        st.dataframe(_t.style.format(_fmt).map(lambda v: ui.heat_style(v, 40), subset=["Edge %"])
+                     .map(lambda v: ui.heat_style(v, 40), subset=["ROI %"]),
+                     use_container_width=True, hide_index=True)
+        st.download_button("⬇️ Download this table (CSV)", _t.to_csv(index=False).encode(),
+                           f"edge_report_{_sys_r}.csv".replace(" ", "_"))
+        st.caption("Generated alongside FTS_Home_Odds_Edge_Analysis.xlsx each month (data/edge_analysis.json).")
 
 st.caption("Edge = actual win rate minus the win rate implied by the odds taken. LAY bets: implied win % = 1 − 1/odds. "
            "BACK bets: implied win % = 1/odds. Edge after commission compares against the break-even strike rate "

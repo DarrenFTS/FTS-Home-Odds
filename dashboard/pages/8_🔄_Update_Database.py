@@ -128,6 +128,8 @@ if res:
     ui.section("3 · Save", "make the new data live")
     payload = pb.to_json_bytes(res["bets"])
     info_bytes = json.dumps(res["info"], indent=2).encode()
+    edge_bytes = json.dumps(pb.edge_report(res["bets"]), indent=1).encode()
+    EDGE_PATH = _os.path.join(_os.path.dirname(ui.DATA_PATH), "edge_analysis.json")
     s1, s2 = st.columns(2)
     with s1:
         if HAS_GH:
@@ -137,8 +139,10 @@ if res:
                         msg = f"Data update — results to {res['info']['results_to']} ({res['info']['bets']} bets)"
                         url = gh_put("data/portfolio_master_sheet.json", payload, msg)
                         gh_put("data/build_info.json", info_bytes, msg)
+                        gh_put("data/edge_analysis.json", edge_bytes, msg)
                     open(ui.DATA_PATH, "wb").write(payload)
                     open(ui.INFO_PATH, "wb").write(info_bytes)
+                    open(EDGE_PATH, "wb").write(edge_bytes)
                     st.cache_data.clear()
                     st.success(f"Saved. Streamlit will redeploy in a minute or two. [View commit]({url})")
                     st.balloons()
@@ -148,19 +152,22 @@ if res:
             if st.button("👁 Apply now (this session only)", use_container_width=True):
                 open(ui.DATA_PATH, "wb").write(payload)
                 open(ui.INFO_PATH, "wb").write(info_bytes)
+                open(EDGE_PATH, "wb").write(edge_bytes)
                 st.cache_data.clear()
                 st.success("Applied — every page now shows the new data until the app restarts. "
-                           "Download the two files and upload them to GitHub to keep it.")
+                           "Download the three files and upload them to GitHub to keep it.")
     with s2:
         st.download_button("⬇ portfolio_master_sheet.json", payload, "portfolio_master_sheet.json",
                            "application/json", use_container_width=True, type="secondary" if HAS_GH else "primary")
+        st.download_button("⬇ edge_analysis.json", edge_bytes, "edge_analysis.json", "application/json",
+                           use_container_width=True)
         st.download_button("⬇ build_info.json", info_bytes, "build_info.json", "application/json",
                            use_container_width=True)
     if not HAS_GH:
         st.markdown(
             f'<div class="fts-banner" style="border-left:4px solid {ui.AMBER}">'
             "<b>To keep the update:</b> on GitHub open the <b>data</b> folder → <b>Add file → Upload files</b> → drop "
-            "both downloaded files → <b>Commit changes</b>. The dashboard redeploys automatically.<br>"
+            "all three downloaded files → <b>Commit changes</b>. The dashboard redeploys automatically.<br>"
             "<span style='color:#8FA3BF'>Want this to be one click? Add a GitHub token to the app's Secrets — see "
             "‘Monthly update guide’ below.</span></div>", unsafe_allow_html=True)
 
@@ -171,7 +178,7 @@ with st.expander("📘 Monthly update guide", expanded=False):
 1. Download the latest **FTS Advanced Results – Odds** file (sheet FTSAdvanced).
 2. Open this page → drop the file in → **Rebuild all systems**.
 3. Check the comparison table (new bets added, P/L change).
-4. **Save** — automatically to GitHub if the token is set up, otherwise download the two files and upload them to the
+4. **Save** — automatically to GitHub if the token is set up, otherwise download the three files and upload them to the
    `data/` folder on GitHub.
 
 Every page — Portfolio, Results Dashboard, System Performance, Analytics, Odds Edge and the home page — reads
