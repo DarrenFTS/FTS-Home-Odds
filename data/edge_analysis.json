@@ -1,0 +1,358 @@
+{
+ "updated": "2026-11-30",
+ "systems": {
+  "Lay U1.5": [
+   {
+    "league": "Irish Premier League",
+    "range": ">=1.00 & <=1.50",
+    "bets": 94,
+    "avg_odds": 4.749,
+    "eff_odds": 1.277,
+    "win_rate": 0.9043,
+    "implied": 1.1059,
+    "edge": 0.1551,
+    "roi": 0.5346
+   },
+   {
+    "league": "German Bundesliga",
+    "range": ">=3.00 & <=3.25",
+    "bets": 63,
+    "avg_odds": 4.655,
+    "eff_odds": 1.286,
+    "win_rate": 0.873,
+    "implied": 1.1455,
+    "edge": 0.123,
+    "roi": 0.4484
+   },
+   {
+    "league": "Dutch Eredivisie",
+    "range": ">=3.50 & <=4.00",
+    "bets": 58,
+    "avg_odds": 4.622,
+    "eff_odds": 1.287,
+    "win_rate": 0.8621,
+    "implied": 1.16,
+    "edge": 0.1096,
+    "roi": 0.3664
+   },
+   {
+    "league": "Austrian Bundesliga",
+    "range": ">=2.00 & <=2.25",
+    "bets": 119,
+    "avg_odds": 4.286,
+    "eff_odds": 1.321,
+    "win_rate": 0.8319,
+    "implied": 1.202,
+    "edge": 0.0988,
+    "roi": 0.285
+   },
+   {
+    "league": "German Bundesliga 2",
+    "range": ">=3.00 & <=3.25",
+    "bets": 88,
+    "avg_odds": 4.709,
+    "eff_odds": 1.28,
+    "win_rate": 0.8523,
+    "implied": 1.1733,
+    "edge": 0.0907,
+    "roi": 0.3574
+   },
+   {
+    "league": "Turkish Super Lig",
+    "range": ">=2.25 & <=2.50",
+    "bets": 223,
+    "avg_odds": 4.131,
+    "eff_odds": 1.334,
+    "win_rate": 0.8161,
+    "implied": 1.2253,
+    "edge": 0.0888,
+    "roi": 0.2558
+   },
+   {
+    "league": "English League One",
+    "range": ">=3.75 & <=4.00",
+    "bets": 96,
+    "avg_odds": 3.902,
+    "eff_odds": 1.357,
+    "win_rate": 0.8021,
+    "implied": 1.2468,
+    "edge": 0.088,
+    "roi": 0.2567
+   },
+   {
+    "league": "Polish Ekstraklasa",
+    "range": ">=1.50 & <=1.75",
+    "bets": 170,
+    "avg_odds": 4.569,
+    "eff_odds": 1.293,
+    "win_rate": 0.8412,
+    "implied": 1.1888,
+    "edge": 0.0879,
+    "roi": 0.2985
+   },
+   {
+    "league": "Polish Ekstraklasa",
+    "range": ">=2.75 & <=3.00",
+    "bets": 151,
+    "avg_odds": 3.898,
+    "eff_odds": 1.371,
+    "win_rate": 0.7881,
+    "implied": 1.2689,
+    "edge": 0.0805,
+    "roi": 0.2581
+   },
+   {
+    "league": "Danish Superligaen",
+    "range": ">=3.75 & <=4.50",
+    "bets": 72,
+    "avg_odds": 4.641,
+    "eff_odds": 1.289,
+    "win_rate": 0.8333,
+    "implied": 1.2,
+    "edge": 0.0744,
+    "roi": 0.3122
+   },
+   {
+    "league": "German Bundesliga",
+    "range": ">=1.50 & <=2.25",
+    "bets": 360,
+    "avg_odds": 4.71,
+    "eff_odds": 1.283,
+    "win_rate": 0.8333,
+    "implied": 1.2,
+    "edge": 0.0692,
+    "roi": 0.2075
+   },
+   {
+    "league": "English Championship",
+    "range": ">=2.50 & <=2.75",
+    "bets": 320,
+    "avg_odds": 3.549,
+    "eff_odds": 1.412,
+    "win_rate": 0.7531,
+    "implied": 1.3278,
+    "edge": 0.0637,
+    "roi": 0.1318
+   }
+  ],
+  "Lay O3.5": [
+   {
+    "league": "Belgian Premier League",
+    "range": ">=4.00 & <4.50",
+    "bets": 64,
+    "avg_odds": 3.288,
+    "eff_odds": 1.472,
+    "win_rate": 0.8281,
+    "implied": 1.2075,
+    "edge": 0.2189,
+    "roi": 0.4466
+   },
+   {
+    "league": "Dutch Eerste Divisie",
+    "range": ">=1.25 & <1.50",
+    "bets": 226,
+    "avg_odds": 2.296,
+    "eff_odds": 1.826,
+    "win_rate": 0.646,
+    "implied": 1.5479,
+    "edge": 0.1798,
+    "roi": 0.1981
+   },
+   {
+    "league": "Swedish Allsvenskan",
+    "range": ">=2.75 & <3.00",
+    "bets": 62,
+    "avg_odds": 3.411,
+    "eff_odds": 1.454,
+    "win_rate": 0.8065,
+    "implied": 1.24,
+    "edge": 0.1726,
+    "roi": 0.3466
+   },
+   {
+    "league": "Spanish Primera Division",
+    "range": ">=3.50 & <4.00",
+    "bets": 98,
+    "avg_odds": 3.99,
+    "eff_odds": 1.377,
+    "win_rate": 0.8061,
+    "implied": 1.2405,
+    "edge": 0.1097,
+    "roi": 0.308
+   },
+   {
+    "league": "Turkish Super Lig",
+    "range": ">=1.50 & <2.00",
+    "bets": 441,
+    "avg_odds": 3.218,
+    "eff_odds": 1.489,
+    "win_rate": 0.737,
+    "implied": 1.3569,
+    "edge": 0.0975,
+    "roi": 0.1896
+   },
+   {
+    "league": "Austrian Bundesliga",
+    "range": ">=1.00 & <2.00",
+    "bets": 338,
+    "avg_odds": 2.907,
+    "eff_odds": 1.585,
+    "win_rate": 0.6893,
+    "implied": 1.4506,
+    "edge": 0.0926,
+    "roi": 0.138
+   },
+   {
+    "league": "Danish Superligaen",
+    "range": ">=2.00 & <2.50",
+    "bets": 227,
+    "avg_odds": 3.239,
+    "eff_odds": 1.477,
+    "win_rate": 0.7357,
+    "implied": 1.3593,
+    "edge": 0.0869,
+    "roi": 0.1847
+   },
+   {
+    "league": "Dutch Eredivisie",
+    "range": ">=1.75 & <2.00",
+    "bets": 158,
+    "avg_odds": 3.073,
+    "eff_odds": 1.515,
+    "win_rate": 0.7152,
+    "implied": 1.3982,
+    "edge": 0.0837,
+    "roi": 0.1642
+   },
+   {
+    "league": "Italian Serie A",
+    "range": ">=3.50 & <4.00",
+    "bets": 109,
+    "avg_odds": 4.022,
+    "eff_odds": 1.353,
+    "win_rate": 0.7982,
+    "implied": 1.2529,
+    "edge": 0.0798,
+    "roi": 0.1943
+   },
+   {
+    "league": "French Ligue 2",
+    "range": ">=2.75 & <3.00",
+    "bets": 129,
+    "avg_odds": 4.513,
+    "eff_odds": 1.3,
+    "win_rate": 0.8295,
+    "implied": 1.2056,
+    "edge": 0.0784,
+    "roi": 0.2451
+   }
+  ],
+  "Back FHG O1.5": [
+   {
+    "league": "German Bundesliga",
+    "range": ">=3.50 & <3.75",
+    "bets": 51,
+    "avg_odds": 2.662,
+    "eff_odds": null,
+    "win_rate": 0.5294,
+    "implied": 1.8889,
+    "edge": 0.4092,
+    "roi": 0.3455
+   },
+   {
+    "league": "Italian Serie A",
+    "range": ">=4.00 & <4.50",
+    "bets": 85,
+    "avg_odds": 3.173,
+    "eff_odds": null,
+    "win_rate": 0.4353,
+    "implied": 2.2973,
+    "edge": 0.381,
+    "roi": 0.3699
+   },
+   {
+    "league": "Belgian Premier League",
+    "range": ">=3.00 & <3.25",
+    "bets": 83,
+    "avg_odds": 2.814,
+    "eff_odds": null,
+    "win_rate": 0.4819,
+    "implied": 2.075,
+    "edge": 0.3562,
+    "roi": 0.3022
+   },
+   {
+    "league": "Swedish Allsvenskan",
+    "range": ">=2.50 & <2.75",
+    "bets": 89,
+    "avg_odds": 2.944,
+    "eff_odds": null,
+    "win_rate": 0.4607,
+    "implied": 2.1707,
+    "edge": 0.3561,
+    "roi": 0.3504
+   },
+   {
+    "league": "Norwegian Tippeligaen",
+    "range": ">=3.50 & <4.00",
+    "bets": 60,
+    "avg_odds": 2.6,
+    "eff_odds": null,
+    "win_rate": 0.4667,
+    "implied": 2.1429,
+    "edge": 0.2134,
+    "roi": 0.2253
+   },
+   {
+    "league": "English League One",
+    "range": ">=1.75 & <2.00",
+    "bets": 417,
+    "avg_odds": 3.032,
+    "eff_odds": null,
+    "win_rate": 0.3933,
+    "implied": 2.5427,
+    "edge": 0.1923,
+    "roi": 0.1729
+   },
+   {
+    "league": "Turkish Super Lig",
+    "range": ">=2.50 & <3.00",
+    "bets": 277,
+    "avg_odds": 3.04,
+    "eff_odds": null,
+    "win_rate": 0.3755,
+    "implied": 2.6635,
+    "edge": 0.1412,
+    "roi": 0.1164
+   }
+  ]
+ },
+ "averages": {
+  "Lay U1.5": [
+   1814,
+   4.368416666666667,
+   1.3158333333333332,
+   0.8325666666666667,
+   1.2036916666666666,
+   0.09414166666666667,
+   0.26233632855567807
+  ],
+  "Lay O3.5": [
+   1852,
+   3.3957,
+   1.4848000000000001,
+   0.75916,
+   1.32594,
+   0.11999,
+   0.20299724622030238
+  ],
+  "Back FHG O1.5": [
+   1062,
+   2.895,
+   0.4489714285714285,
+   2.2544285714285714,
+   0.29277142857142857,
+   0.21016035781544257
+  ]
+ }
+}
