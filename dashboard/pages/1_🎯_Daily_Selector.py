@@ -26,7 +26,7 @@ st.markdown(
     f'Upload today\'s <strong style="color:#fff">FTS Advanced PreMatch Excel</strong> file. '
     f'All 7 systems will be scanned using home odds bands with a <strong style="color:{G_ACCENT}">±10% buffer</strong>. '
     f'<strong style="color:{G_LIVE}">🟢 LIVE</strong> = Lay U1.5 & Lay O3.5 (bet these). '
-    f'<strong style="color:{G_TEST}">🧪 TEST</strong> = 4 other systems (track only).'
+    f'<strong style="color:{G_TEST}">🧪 TEST</strong> = 5 other systems (track only).'
     f'</div>',
     unsafe_allow_html=True
 )
