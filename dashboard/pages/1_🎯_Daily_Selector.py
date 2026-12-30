@@ -12,10 +12,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 import importlib
 import systems.all_systems as _all_sys_mod
 importlib.reload(_all_sys_mod)
-from systems.all_systems import load_fixture_file, scan_all_systems, signals_to_dataframe, SYSTEM_DEFS
+from systems.all_systems import load_fixture_file, scan_all_systems, signals_to_dataframe, SYSTEM_DEFS, PAUSED_RULES
 
 st.set_page_config(page_title="Daily Selector", page_icon="🎯", layout="wide")
-import fts_ui as ui  # noqa: E402
+import fts_theme as ui  # noqa: E402
 
 ui.apply_theme()
 G_PANEL, G_MID, G_ACCENT, G_TEST, G_BUF, G_LIVE = ui.SURFACE, ui.BORDER, ui.ACCENT, ui.AMBER, ui.AMBER, ui.GREEN
@@ -30,6 +30,14 @@ st.markdown(
     f'</div>',
     unsafe_allow_html=True
 )
+
+if PAUSED_RULES:
+    _p = " · ".join(f"<strong>{k[0]}</strong> {k[1]} {k[2]:.2f}–{k[3]:.2f} (paused from {v})" for k, v in PAUSED_RULES.items())
+    st.markdown(
+        f'<div style="background:{G_PANEL};border:1px solid {G_MID};border-left:3px solid {G_TEST};'
+        f'border-radius:6px;padding:10px 16px;margin-bottom:16px;font-size:0.85rem;color:#E6F4EC">'
+        f'⏸ <strong style="color:{G_TEST}">Paused rules — excluded from daily selections:</strong> {_p}</div>',
+        unsafe_allow_html=True)
 
 uploaded = st.file_uploader("Upload FTS PreMatch file (Excel)", type=['xlsx','xls'])
 
@@ -267,6 +275,6 @@ if uploaded:
         for sys in SYSTEM_DEFS:
             badge = f"🟢 LIVE" if sys["live"] else "🧪 TEST"
             st.markdown(f"**{sys['name']}** {badge} — {sys['bet_type']} `{sys['bet_label']}` · Lay/Back odds: 1.00–5.99 · Buffer: ±10%")
-            rules_md = " | ".join(f"{r[0]} ({r[1]}–{r[2]})" for r in sys["rules"])
+            rules_md = " | ".join(f"{r[0]} ({r[1]}–{r[2]})" + (" ⏸ PAUSED" if (sys["name"], r[0], float(r[1]), float(r[2])) in PAUSED_RULES else "") for r in sys["rules"])
             st.markdown(f"<small style='color:#8DB5A0'>{rules_md}</small>", unsafe_allow_html=True)
             st.markdown("")
