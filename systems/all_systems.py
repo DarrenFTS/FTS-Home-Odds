@@ -332,6 +332,20 @@ SYSTEM_DEFS = [
 ]
 
 
+# ── Paused rules ──────────────────────────────────────────────────────────────
+# A paused rule stays defined (so history is kept) but is NOT scanned for daily selections,
+# and bets in that league/band dated on or after the pause date are not counted as placed bets.
+# To resume a rule, delete its line here.   Key: (system, league, lo, hi) -> pause date (YYYY-MM-DD)
+PAUSED_RULES = {
+    ("Lay U1.5", "English Championship", 2.50, 2.75): "2026-12-30",
+}
+
+
+def paused_since(system: str, comp: str, lo: float, hi: float):
+    """Pause date (YYYY-MM-DD) if this rule is paused, else None."""
+    return PAUSED_RULES.get((system, comp, float(lo), float(hi)))
+
+
 def scan_all_systems(fixtures: pd.DataFrame) -> List[BetSignal]:
     """Run all 7 systems against fixture DataFrame. Returns sorted signal list."""
     signals = []
@@ -344,6 +358,8 @@ def scan_all_systems(fixtures: pd.DataFrame) -> List[BetSignal]:
         incl_upper = sys.get("inclusive_upper", False)
 
         for comp, lo, hi in sys["rules"]:
+            if paused_since(sname, comp, lo, hi):
+                continue   # rule paused — no daily selections
             lo_buf = round(lo * (1 - BUFFER), 2)
             hi_buf = round(hi * (1 + BUFFER), 2)
 

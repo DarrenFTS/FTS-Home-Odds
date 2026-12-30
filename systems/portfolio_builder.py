@@ -26,7 +26,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from systems.all_systems import SYSTEM_DEFS
+from systems.all_systems import SYSTEM_DEFS, paused_since
 
 ODDS_MIN, ODDS_MAX = 1.00, 6.00          # lay/back price filter: >= 1.00 and < 6.00
 CLASSIFY_HEADER = "Home Back Odds"
@@ -101,6 +101,9 @@ def build_bets(df: pd.DataFrame) -> list[dict]:
             band = (hb >= lo) & ((hb <= hi) if incl else (hb < hi))
             sub = df[(df["Competition"] == comp) & band & df[o_h].notna() & df[p_h].notna()
                      & (df[o_h] >= ODDS_MIN) & (df[o_h] < ODDS_MAX)]
+            pause = paused_since(system, comp, lo, hi)
+            if pause:                       # paused rule: bets on/after the pause date were not placed
+                sub = sub[sub["Date"] < pd.Timestamp(pause)]
             for r in sub.itertuples(index=False):
                 pl = getattr(r, _attr(df, p_h))
                 out.append({
